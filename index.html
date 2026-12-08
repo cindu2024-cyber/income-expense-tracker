@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paisa Pilot - Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header class="header">
+        <h1>₹ Paisa Pilot</h1>
+        <p>Track your money. Control your future.</p>
+    </header>
+
+    <main class="container">
+
+        <section class="summary">
+            <div class="card income">
+                <h3>Total Income</h3>
+                <h2 id="totalIncome">₹0.00</h2>
+            </div>
+
+            <div class="card expense">
+                <h3>Total Expenses</h3>
+                <h2 id="totalExpense">₹0.00</h2>
+            </div>
+
+            <div class="card balance">
+                <h3>Available Balance</h3>
+                <h2 id="balance">₹0.00</h2>
+            </div>
+        </section>
+
+        <section class="form-section">
+            <h2>Add New Transaction</h2>
+
+            <form id="transactionForm">
+
+                <div class="form-group">
+                    <label for="description">Description</label>
+                    <input
+                        type="text"
+                        id="description"
+                        placeholder="Enter description"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="amount">Amount (₹)</label>
+                    <input
+                        type="number"
+                        id="amount"
+                        placeholder="Enter amount"
+                        min="0.01"
+                        step="0.01"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="type">Transaction Type</label>
+                    <select id="type" required>
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" required>
+                        <option value="">Select Category</option>
+                        <option value="Salary">Salary</option>
+                        <option value="Food">Food</option>
+                        <option value="Travel">Travel</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Education">Education</option>
+                        <option value="Bills">Bills</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Date</label>
+                    <input type="date" id="date" required>
+                </div>
+
+                <p id="errorMessage" role="alert"></p>
+
+                <button type="submit" class="add-btn">
+                    + Add Transaction
+                </button>
+
+            </form>
+        </section>
+
+        <section class="history-section">
+            <div class="history-header">
+                <h2>Transaction History</h2>
+
+                <select id="filterType" aria-label="Filter transactions">
+                    <option value="all">All Transactions</option>
+                    <option value="income">Income Only</option>
+                    <option value="expense">Expense Only</option>
+                </select>
+            </div>
+
+            <ul id="transactionList"></ul>
+
+            <div id="emptyMessage" class="empty-message">
+                <span>💰</span>
+                <h3>No Transactions Yet!</h3>
+                <p>Add your first transaction to get started.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Paisa Pilot | Personal Finance Tracker</p>
+    </footer>
+
+</body>
+</html>
